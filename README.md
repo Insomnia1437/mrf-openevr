@@ -2,6 +2,7 @@
 
 - Support Vivado 2025.2.1
 - Support configurable size data buffer
+- Event clock is set to 114.24 MHz
 
 ### How to use 
 
