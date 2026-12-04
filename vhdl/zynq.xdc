@@ -254,15 +254,17 @@ set_property PACKAGE_PIN AA5  [get_ports {MGTTX2_P        }];  # "AA5.MGTTX2_P"
 # ---------------------------------------------------------------------------- 
 
 # Set the bank voltage for IO Bank 34 to 1.8V by default.
-#set_property IOSTANDARD LVCMOS18 [get_ports -of_objects [get_iobanks 34]];
+set_property IOSTANDARD LVCMOS18 [get_ports -of_objects [get_iobanks 34]];
 
 # Set the bank voltage for IO Bank 35 to 1.8V by default.
 set_property IOSTANDARD LVCMOS18 [get_ports -of_objects [get_iobanks 35]];
 
-# Set the bank voltage for IO Bank 13 to 1.8V by default. 
-set_property IOSTANDARD LVCMOS18 [get_ports -of_objects [get_iobanks 13]];
+# Set the bank voltage for IO Bank 13 to 1.8V by default.
+# Note that the bank voltage for IO Bank 13 is fixed to 3.3V on the PZCC board. 
+# See https://github.com/Avnet/hdl/blob/master/Boards/PZ7030_FMC2/PZ7030_7015_RevC_FMCV2_RevA_v1.xdc
+# set_property IOSTANDARD LVCMOS18 [get_ports -of_objects [get_iobanks 13]];
 # set_property IOSTANDARD LVCMOS25 [get_ports -of_objects [get_iobanks 13]];
-# set_property IOSTANDARD LVCMOS33 [get_ports -of_objects [get_iobanks 13]];
+set_property IOSTANDARD LVCMOS33 [get_ports -of_objects [get_iobanks 13]];
 
 create_clock -period 8.7535 [get_ports MGTREFCLK1_N]
 create_clock -period 28.0112 [get_ports PL_CLK]
